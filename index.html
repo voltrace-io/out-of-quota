@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoltFPS: this page runs out of quota</title>
+<meta name="description" content="VoltFPS is a fast capture-the-flag shooter in Unreal Engine 5.8. One Devin bot opened 16 pull requests in 31 hours, then it got a crew, and the weekly quota ran out. It isn't playable yet. Scroll to see what they made.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VoltFPS: this page runs out of quota">
+<meta property="og:description" content="A capture-the-flag shooter in Unreal Engine 5.8, six Devin bots, one weekly quota. 23 pull requests in 37 hours. Not playable yet.">
+<meta property="og:url" content="https://voltrace-io.github.io/out-of-quota/">
+<meta property="og:site_name" content="VoltFPS">
+<meta property="og:image" content="https://voltrace-io.github.io/out-of-quota/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VoltFPS: this page runs out of quota. Breakwater, a port map generated from code.">
+<meta name="twitter:image" content="https://voltrace-io.github.io/out-of-quota/assets/og.png">
+<meta name="twitter:site" content="@VoltraceGG">
+<link rel="canonical" href="https://voltrace-io.github.io/out-of-quota/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.className = "js";</script>
+<style>
+  /* fixed-weight files (tools/build_fonts.py), so the type draws the same in every browser */
+  @font-face { font-family:"Tektur"; src:url("assets/fonts/Tektur-900-82.woff2") format("woff2"); font-weight:900; font-stretch:82%; font-display:swap; }
+  @font-face { font-family:"JBMono"; src:url("assets/fonts/JBMono-600.woff2") format("woff2"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"JBMono"; src:url("assets/fonts/JBMono-700.woff2") format("woff2"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"JBMono"; src:url("assets/fonts/JBMono-800.woff2") format("woff2"); font-weight:800; font-display:swap; }
+  @font-face { font-family:"Grotesk"; src:url("assets/fonts/Grotesk-400.woff2") format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Grotesk"; src:url("assets/fonts/Grotesk-500.woff2") format("woff2"); font-weight:500; font-display:swap; }
+  @font-face { font-family:"Grotesk"; src:url("assets/fonts/Grotesk-600.woff2") format("woff2"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Grotesk"; src:url("assets/fonts/Grotesk-700.woff2") format("woff2"); font-weight:700; font-display:swap; }
+  :root { --bg:#0b0d12; --panel:#141821; --deep:#0e1118; --line:#252b38; --text:#e8ecf3; --dim:#9aa4b6; --volt:#ffd23f; --rust:#ff6a3d; --teal:#1fd6c4; --hud:58px; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; scroll-padding-top:calc(var(--hud) + 14px); }
+  body { margin:0; padding-top:var(--hud); background:var(--bg); color:var(--text); font:18px/1.55 "Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-x:hidden; }
+  img, video { display:block; max-width:100%; height:auto; }
+  a { color:var(--volt); text-underline-offset:3px; }
+  button { font:inherit; color:inherit; }
+  .wrap { width:100%; max-width:1240px; margin:0 auto; padding:0 28px; }
+  .mono { font-family:"JBMono",ui-monospace,Consolas,monospace; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); }
+  .disp { font-family:"Tektur","Grotesk",sans-serif; font-weight:900; font-stretch:82%; text-transform:uppercase; line-height:.95; letter-spacing:-.01em; margin:0; }
+  .volt { color:var(--volt); } .rust { color:var(--rust); } .teal { color:var(--teal); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ---------- HUD: fixed, like the top of a match screen ---------- */
+  .hud { position:fixed; top:0; left:0; right:0; height:var(--hud); z-index:50; display:flex; align-items:center; gap:22px; padding:0 22px; background:rgba(11,13,18,.94); border-bottom:1px solid var(--line); }
+  .hud .logo { font-family:"Tektur",sans-serif; font-weight:900; font-stretch:82%; font-size:23px; letter-spacing:.06em; color:var(--text); text-decoration:none; flex:none; }
+  .q { flex:1; min-width:0; display:flex; align-items:center; gap:14px; }
+  .q .mono { white-space:nowrap; }
+  .bar { flex:1; min-width:40px; height:14px; background:#1a1f2b; border:1px solid var(--line); position:relative; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--volt); transition:width .16s linear, background .3s; }
+  .bar::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 2px), var(--bg) calc(10% - 2px), var(--bg) 10%); }
+  .qp b { font-family:"Tektur",sans-serif; font-weight:900; font-stretch:82%; font-size:19px; letter-spacing:0; color:var(--text); }
+  .cnt { flex:none; white-space:nowrap; }
+  .cnt b { color:var(--text); }
+  .snd { flex:none; display:inline-flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--line); padding:7px 11px; cursor:pointer; }
+  .snd svg { width:16px; height:16px; display:block; }
+  .snd[aria-pressed="true"] { border-color:var(--volt); color:var(--volt); }
+  .snd[aria-pressed="true"] .x { display:none; }
+  .nojs { display:none; }
+  .no-js .jsonly { display:none; } .no-js .nojs { display:inline; }
+  .no-js .bar i { width:100%; background:var(--rust); }
+  .walled .bar i { background:var(--rust); }
+  .walled .ql, .walled .qp, .walled .qp b { color:var(--rust); }
+  .walled .hud { border-bottom-color:var(--rust); }
+  .cheating .bar i { background:var(--volt); width:100% !important; }
+  .cheating .ql, .cheating .qp, .cheating .qp b { color:var(--volt); }
+  .flash { position:fixed; inset:0; background:var(--rust); opacity:0; pointer-events:none; z-index:45; }
+  .flash.go { animation:fl .6s ease-out; }
+  @keyframes fl { 0% { opacity:.34; } 100% { opacity:0; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding:34px 0 10px; }
+  .herogrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:40px; align-items:center; }
+  .hero h1 { font-size:clamp(40px,4.9vw,78px); margin-top:16px; }
+  .lead { max-width:800px; margin:22px 0 0; font-size:clamp(18px,1.5vw,20px); }
+  .film { border:1px solid var(--line); background:#000; }
+  .film video { width:100%; aspect-ratio:16/9; }
+  .cap { margin:12px 0 0; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); margin-top:40px; background:var(--panel); }
+  .stat { padding:24px 24px 20px; border-left:1px solid var(--line); }
+  .stat:first-child { border-left:0; }
+  .stat b { display:block; font-family:"Tektur",sans-serif; font-weight:900; font-stretch:82%; font-size:clamp(36px,4.8vw,66px); line-height:1; color:var(--volt); }
+  .stat span { display:block; margin-top:10px; }
+  .src { margin:12px 0 0; max-width:940px; }
+
+  /* ---------- two columns: the story, and the feed ---------- */
+  .cols { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:44px; align-items:start; }
+  .story section { padding-top:78px; }
+  h2.disp { font-size:clamp(30px,4.4vw,60px); }
+  .kick { margin-bottom:12px; }
+  .sub { max-width:720px; margin:14px 0 0; color:var(--dim); }
+  .sub b { color:var(--text); font-weight:600; }
+  .rail { position:sticky; top:calc(var(--hud) + 22px); margin-top:78px; max-height:calc(100vh - var(--hud) - 44px); overflow:hidden; border:1px solid var(--line); background:var(--panel); padding:14px 14px 6px; }
+  .no-js .rail { display:none; } .no-js .cols { grid-template-columns:minmax(0,1fr); }
+  .rail .empty { margin:12px 0 10px; color:var(--dim); font-size:15px; }
+  #feed { list-style:none; margin:12px 0 0; padding:0; }
+  #feed li { padding:9px 10px 10px; margin-bottom:8px; background:var(--deep); border-left:3px solid var(--volt); animation:fin .28s ease-out; }
+  #feed .w, .toast .w { display:flex; justify-content:space-between; gap:8px; font:700 12px/1.3 "JBMono",monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--volt); }
+  #feed .w span:last-child, .toast .w span:last-child { color:var(--text); white-space:nowrap; }
+  #feed .t { font-size:14.5px; line-height:1.3; margin-top:3px; }
+  #feed li.b-cb { border-color:var(--rust); } #feed li.b-cb .w { color:var(--rust); }
+  #feed li.b-mp { border-color:var(--teal); } #feed li.b-mp .w { color:var(--teal); }
+  #feed li.b-sc { border-color:var(--text); } #feed li.b-sc .w { color:var(--text); }
+  #feed li.sys { border-color:var(--rust); background:#2a140e; } #feed li.sys .w { color:var(--rust); }
+  #feed li:nth-child(n+6) { opacity:.5; }
+  #feed li:nth-child(n+8) { display:none; }
+  @keyframes fin { from { transform:translateX(26px); opacity:0; } to { transform:none; opacity:1; } }
+  .toast { display:none; }
+
+  /* ---------- the match log: one row per pull request ---------- */
+  .log { margin-top:26px; border-top:1px solid var(--line); }
+  .pr { display:grid; grid-template-columns:118px 40px minmax(0,1fr) auto 62px; gap:12px; align-items:baseline; padding:11px 10px 11px 9px; border-bottom:1px solid var(--line); border-left:3px solid transparent; transition:opacity .4s, border-color .4s, background .4s; }
+  .pr span { font:600 13px/1.4 "JBMono",monospace; letter-spacing:.04em; color:var(--dim); }
+  .pr .pn { color:var(--volt); }
+  .pr .ptt { font:500 17px/1.35 "Grotesk",sans-serif; letter-spacing:0; color:var(--text); }
+  .pr .pa { color:var(--text); text-align:right; white-space:nowrap; }
+  .pr .ps { text-align:right; text-transform:uppercase; }
+  .pr .ps.m { color:var(--teal); }
+  .js .pr { opacity:.4; }
+  .js .pr.on { opacity:1; border-left-color:var(--volt); background:rgba(255,210,63,.035); }
+  .js .pr.on[data-bot="cb"] { border-left-color:var(--rust); background:rgba(255,106,61,.04); }
+  .js .pr.on[data-bot="mp"] { border-left-color:var(--teal); background:rgba(31,214,196,.04); }
+  .js .pr.on[data-bot="sc"] { border-left-color:var(--text); background:rgba(232,236,243,.035); }
+
+  .card { margin:18px 0 28px; background:var(--panel); border:1px solid var(--line); }
+  .pics { display:grid; gap:2px; background:var(--line); }
+  .pics img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .pics.two { grid-template-columns:1fr 1fr; }
+  .pics.three { grid-template-columns:2fr 1fr; }
+  .pics.three img:first-child { grid-row:span 2; height:100%; aspect-ratio:auto; }
+  figure { margin:0; }
+  figcaption { padding:16px 18px 20px; }
+  figcaption h3 { font:700 22px/1.25 "Grotesk",sans-serif; margin:8px 0 6px; }
+  figcaption p { margin:0; color:var(--dim); font-size:16.5px; max-width:700px; }
+  .tag { display:inline-flex; align-items:center; gap:8px; }
+  .tag i { width:9px; height:9px; background:var(--volt); display:block; }
+  .tag.eng i { background:var(--teal); transform:rotate(45deg); }
+  .nums { display:flex; flex-wrap:wrap; gap:6px 26px; margin-top:14px; }
+  .nums div { display:flex; align-items:baseline; gap:8px; }
+  .nums b { font-family:"Tektur",sans-serif; font-weight:900; font-stretch:82%; font-size:24px; color:var(--volt); }
+
+  /* ---------- the loop ---------- */
+  .epi { margin:22px 0 0; padding:18px 22px 20px; border-left:3px solid var(--volt); background:var(--panel); max-width:820px; }
+  .epi p { margin:0; font-size:clamp(19px,1.9vw,23px); line-height:1.4; }
+  .epi .mono { margin-top:10px; }
+  .loop { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px; }
+  .lp { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--volt); padding:18px 20px 20px; }
+  .lp .lw { font-size:30px; }
+  .lp blockquote { margin:12px 0 12px; font-size:17px; line-height:1.45; }
+  .lp .mono { font-size:12px; }
+  .lobby { margin-top:26px; border:1px solid var(--line); background:var(--panel); padding:20px 20px 18px; }
+  .slots { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 12px; }
+  .slot { font:800 15px/1 "JBMono",monospace; padding:10px 13px; border:1px solid var(--line); color:var(--dim); }
+  .slot.now { background:var(--teal); border-color:var(--teal); color:#06110f; }
+  .lobby p { margin:0; color:var(--dim); font-size:16.5px; max-width:700px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px; }
+  .grid figure { background:var(--panel); border:1px solid var(--line); }
+  .grid img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+
+  /* ---------- the crew ---------- */
+  .crew { list-style:none; margin:24px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .crew li { display:flex; flex-direction:column; gap:4px; padding:13px 15px 14px; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--volt); }
+  .crew li b { font:800 14px/1.2 "JBMono",monospace; letter-spacing:.04em; text-transform:uppercase; }
+  .crew li span { color:var(--dim); font-size:15.5px; line-height:1.35; }
+  .crew li.cb { border-left-color:var(--rust); } .crew li.mp { border-left-color:var(--teal); } .crew li.sc { border-left-color:var(--text); } .crew li.off { border-left-color:#414a5c; }
+  .note { margin:22px 0 0; max-width:720px; }
+
+  .today { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; margin-top:26px; }
+  .box { background:var(--panel); border:1px solid var(--line); padding:22px 22px 24px; }
+  .box ul { margin:14px 0 0; padding:0; list-style:none; }
+  .box li { padding:11px 0; border-top:1px solid var(--line); }
+  .box li:first-child { border-top:0; padding-top:0; }
+  .box.ph { border-color:#4a3320; }
+  .box.ph .mono { color:var(--rust); }
+
+  /* ---------- the wall ---------- */
+  .wallsec { margin-top:96px; padding:74px 0 78px; border-top:4px solid var(--rust); border-bottom:4px solid var(--rust); background:repeating-linear-gradient(-45deg, #140f0d 0, #140f0d 18px, #1a1210 18px, #1a1210 36px); }
+  .wallsec .mono { color:var(--rust); }
+  .wallsec h2 { font-size:clamp(38px,6.8vw,100px); margin-top:14px; }
+  .wallsec p { max-width:740px; margin:20px 0 0; font-size:clamp(18px,1.6vw,21px); }
+  .wallsec .shot { margin:30px 0 0; max-width:900px; border:1px solid #4a3320; box-shadow:0 30px 80px rgba(0,0,0,.55); }
+  .wallsec .shot img { width:100%; }
+  .wallsec .shotcap { margin:12px 0 0; color:var(--dim); font-size:13px; }
+
+  .behind { padding-top:70px; }
+  .locks { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
+  .lock { position:relative; overflow:hidden; background:var(--panel); border:1px dashed #414a5c; padding:20px 20px 24px; }
+  .lock::before { content:""; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(-45deg, transparent 0, transparent 14px, rgba(255,106,61,.055) 14px, rgba(255,106,61,.055) 28px); }
+  .lock .lt { display:inline-flex; align-items:center; gap:8px; color:var(--rust); }
+  .lock .lt svg { width:14px; height:14px; display:block; }
+  .lock h3 { font:700 21px/1.25 "Grotesk",sans-serif; margin:12px 0 8px; }
+  .lock p { margin:0; color:var(--dim); font-size:16.5px; }
+
+  .status { margin-top:70px; border:1px solid var(--line); background:var(--panel); padding:38px 30px 40px; }
+  .status h2 { font-size:clamp(34px,5.4vw,76px); margin-top:10px; }
+  .status p { max-width:700px; margin:16px 0 0; }
+  .btn { display:inline-block; margin-top:24px; background:var(--volt); color:#0b0d12; font-family:"JBMono",monospace; font-weight:800; font-size:16px; letter-spacing:.04em; padding:14px 22px; text-decoration:none; }
+
+  /* ---------- the harbor, the otter, the fine print ---------- */
+  .harbor { margin-top:70px; padding:34px 0 0; border-top:1px solid var(--line); }
+  .otterrow { display:flex; align-items:flex-end; gap:22px; flex-wrap:wrap; }
+  .otter { background:none; border:0; padding:0; cursor:pointer; width:230px; flex:none; display:block; }
+  .otter svg { width:100%; height:auto; display:block; overflow:visible; }
+  .otter .bob { animation:bob 3.4s ease-in-out infinite; transform-origin:center; transform-box:fill-box; }
+  @keyframes bob { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(3px) rotate(1deg); } }
+  .otter:focus-visible { outline:2px solid var(--volt); outline-offset:6px; }
+  .ottersay { padding-bottom:14px; max-width:520px; }
+  .ottersay p { margin:0; color:var(--dim); }
+  .ottersay .keys { display:none; margin-top:8px; font:800 18px/1.2 "JBMono",monospace; letter-spacing:.12em; color:var(--volt); }
+  .ottersay.hint .keys { display:block; }
+  .ottersay .tap { display:none; margin-top:6px; }
+  .ottersay.hint .tap { display:block; }
+  footer { padding:26px 0 90px; color:var(--dim); font-size:14px; }
+  footer p { margin:0 0 8px; max-width:900px; }
+  .cheat { position:fixed; left:50%; top:calc(var(--hud) + 14px); z-index:60; width:min(580px, calc(100vw - 24px)); transform:translate(-50%, -24px); opacity:0; visibility:hidden; transition:opacity .3s, transform .3s, visibility 0s .3s; background:var(--deep); border:2px solid var(--volt); padding:18px 22px 20px; box-shadow:0 24px 70px rgba(0,0,0,.6); }
+  .cheat.on { opacity:1; visibility:visible; transform:translate(-50%, 0); transition:opacity .3s, transform .3s; }
+  .cheat .disp { font-size:clamp(30px,5vw,46px); margin-top:8px; }
+  .cheat p { margin:10px 0 0; font-size:16.5px; color:var(--text); }
+
+  @media (max-width:1020px) {
+    .herogrid { grid-template-columns:minmax(0,1fr); gap:0; }
+    .heroclip { margin-top:26px; }
+    .hero h1 { font-size:clamp(40px,9.6vw,88px); }
+    .cols { grid-template-columns:minmax(0,1fr); }
+    .rail { display:none; }
+    .cnt { display:none; }
+    .toast { display:block; position:fixed; left:10px; right:10px; bottom:10px; z-index:40; pointer-events:none; opacity:0; transform:translateY(12px); transition:opacity .25s, transform .25s; background:rgba(14,17,24,.97); border:1px solid var(--line); border-left:3px solid var(--volt); padding:9px 12px 10px; }
+    .toast.on { opacity:1; transform:none; }
+    .toast .t { font-size:14.5px; line-height:1.3; margin-top:2px; }
+    .toast.b-cb { border-left-color:var(--rust); } .toast.b-cb .w { color:var(--rust); }
+    .toast.b-mp { border-left-color:var(--teal); } .toast.b-mp .w { color:var(--teal); }
+    .toast.b-sc { border-left-color:var(--text); } .toast.b-sc .w { color:var(--text); }
+    .toast.sys { border-left-color:var(--rust); background:#2a140e; } .toast.sys .w { color:var(--rust); }
+    .locks { grid-template-columns:1fr; }
+  }
+  @media (max-width:820px) {
+    :root { --hud:52px; }
+    body { font-size:17px; }
+    .wrap { padding:0 18px; }
+    .hud { gap:12px; padding:0 12px; }
+    .hud .logo { font-size:19px; }
+    .q { gap:9px; }
+    .ql { display:none; }
+    .snd { padding:7px 9px; } .snd .st { display:none; }
+    .hero { padding-top:22px; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .stat { border-left:0; border-top:1px solid var(--line); padding:20px 18px 18px; }
+    .stat:nth-child(-n+2) { border-top:0; }
+    .stat:nth-child(even) { border-left:1px solid var(--line); }
+    .story section { padding-top:58px; }
+    .loop, .grid, .today, .crew { grid-template-columns:1fr; }
+    .pr { grid-template-columns:38px minmax(0,1fr) auto; gap:2px 10px; padding:11px 8px 11px 7px; }
+    .pr .pn { grid-column:1; grid-row:1; }
+    .pr .ptt { grid-column:2; grid-row:1; font-size:16.5px; }
+    .pr .pa { grid-column:3; grid-row:1; }
+    .pr .pt { grid-column:2; grid-row:2; font-size:12px; }
+    .pr .ps { grid-column:3; grid-row:2; font-size:12px; }
+    .pics.three { grid-template-columns:1fr 1fr; }
+    .pics.three img:first-child { grid-column:span 2; grid-row:auto; height:auto; aspect-ratio:16/9; }
+    .wallsec { margin-top:70px; padding:52px 0 56px; }
+    .status { padding:28px 20px 30px; margin-top:54px; }
+    .otter { width:180px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar i, .pr, .toast, .cheat, .cheat.on { transition:none; }
+    #feed li, .otter .bob, .flash.go { animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hud" id="hud">
+  <a class="logo" href="#top"><span class="volt">VOLT</span>FPS</a>
+  <div class="q" aria-hidden="true">
+    <span class="mono ql" id="qLabel">Weekly quota</span>
+    <div class="bar"><i id="qFill"></i></div>
+    <span class="mono qp jsonly"><b id="qPct">0</b>% used</span>
+    <span class="mono qp nojs"><b>100</b>% used</span>
+  </div>
+  <div class="cnt mono jsonly" aria-hidden="true"><b id="cPr">0</b>/23 pull requests · +<b id="cLn">0</b> lines</div>
+  <button class="snd mono jsonly" id="snd" type="button" aria-pressed="false">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="x" d="M11 6l4 4m0-4l-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    <span class="st" id="sndT">Sound off</span><span class="sr">Announcer sound</span>
+  </button>
+</div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="herogrid">
+      <div class="herotext">
+        <div class="mono">Arena capture the flag · Unreal Engine 5.8 · PC · in development</div>
+        <h1 class="disp">This page runs <span class="volt">out of quota.</span></h1>
+        <p class="lead">VoltFPS is a fast capture-the-flag shooter I've been building with AI agents since October 2026. On November 28 I put a Devin bot on it. By the next night there were six. By December 2 the weekly quota read 100% used. It isn't playable yet, so scroll and see what they made on the way to the wall.</p>
+      </div>
+      <div class="heroclip">
+        <div class="film">
+          <video controls playsinline preload="metadata" poster="assets/img/poster.jpg">
+            <source src="assets/clip.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="cap mono">48 seconds, sound on. No mockups: the bots' pull requests, their renders, and screens from my PC.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>23</b><span class="mono">pull requests</span></div>
+      <div class="stat"><b>+43,389</b><span class="mono">lines added</span></div>
+      <div class="stat"><b>37</b><span class="mono">hours, first to last</span></div>
+      <div class="stat"><b>539</b><span class="mono">tests passed, one full run</span></div>
+    </div>
+    <p class="src mono">Pull requests opened Nov 28 to Nov 30, 2026, counted from the game's private GitHub repository on Dec 2, 2026. Tests: one full-suite run in Unreal on a Windows PC, on the branch of an open pull request. All times US Central.</p>
+    <p class="src mono jsonly">The quota bar at the top of this page is a prop: it follows your scroll. The numbers, times and screens come from GitHub and the Devin app.</p>
+  </div>
+
+  <div class="wrap cols">
+    <div class="story">
+
+      <section id="act1">
+        <div class="mono kick">Part 1 · Sat Nov 28, 11:42 AM</div>
+        <h2 class="disp">One bot. <span class="volt">Thirty-one hours.</span></h2>
+        <p class="sub">The first Devin bot on the game opened <b>16 pull requests</b> between Saturday morning and Sunday evening: <b>+42,278 lines</b>. It wrote the code in Devin's cloud, then reached into my PC to build and test it in Unreal.</p>
+
+        <div class="log">
+          <div class="pr" data-pr="1" data-bot="wi" data-add="781"><span class="pt">Sat 11:42 AM</span><span class="pn">#1</span><span class="ptt">VX-4 and sight asset pipeline</span><span class="pa">+781</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="2" data-bot="wi" data-add="151"><span class="pt">Sat 11:42 AM</span><span class="pn">#2</span><span class="ptt">Left-hand test fix and zipline ride pose</span><span class="pa">+151</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="3" data-bot="wi" data-add="426"><span class="pt">Sat 2:12 PM</span><span class="pn">#3</span><span class="ptt">Web build size audit and landing page</span><span class="pa">+426</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="4" data-bot="wi" data-add="857"><span class="pt">Sat 3:33 PM</span><span class="pn">#4</span><span class="ptt">Enemy hit reacts, 8-direction rifle movement</span><span class="pa">+857</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="5" data-bot="wi" data-add="354"><span class="pt">Sat 6:21 PM</span><span class="pn">#5</span><span class="ptt">Tapered tracer, muzzle flash, impact sparks</span><span class="pa">+354</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="6" data-bot="wi" data-add="1952"><span class="pt">Sat 6:30 PM</span><span class="pn">#6</span><span class="ptt">VX-4 rifle: headless Blender generator</span><span class="pa">+1,952</span><span class="ps m">merged</span></div>
+        </div>
+        <figure class="card">
+          <div class="pics two">
+            <img src="assets/img/rifle.jpg" width="1280" height="800" loading="lazy" alt="Render of a grey assault rifle with a rail, a ported handguard and an orange magazine baseplate">
+            <img src="assets/img/rifle_detail.jpg" width="1280" height="800" loading="lazy" alt="Close render of the rifle's receiver, stencilled VX-4 // 5.56">
+          </div>
+          <figcaption><span class="tag mono"><i></i>Devin's Blender renders · PR #6</span><h3>The VX-4 rifle, written not sculpted</h3><p>A hard-surface rifle modeled by a Python script that drives Blender with no window open.</p></figcaption>
+        </figure>
+
+        <div class="log">
+          <div class="pr" data-pr="7" data-bot="wi" data-add="554"><span class="pt">Sat 10:40 PM</span><span class="pn">#7</span><span class="ptt">Spring view-model motion, low red-dot mount</span><span class="pa">+554</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="8" data-bot="wi" data-add="2419"><span class="pt">Sat 11:14 PM</span><span class="pn">#8</span><span class="ptt">Arena kit: beveled pieces, one baked trim sheet</span><span class="pa">+2,419</span><span class="ps">open</span></div>
+        </div>
+        <figure class="card">
+          <div class="pics"><img src="assets/img/kit.jpg" width="1280" height="720" loading="lazy" alt="Render of modular wall and cover pieces with orange stripes"></div>
+          <figcaption><span class="tag mono"><i></i>Devin's Blender render · PR #8</span><h3>A modular arena kit</h3><p>Eleven beveled cover blocks, barriers, pillars and wall panels that all share one baked trim sheet: 1,072 triangles in total.</p></figcaption>
+        </figure>
+
+        <div class="log">
+          <div class="pr" data-pr="9" data-bot="wi" data-add="4715"><span class="pt">Sun 3:31 AM</span><span class="pn">#9</span><span class="ptt">Vantage arena rebuilt as Relay Foundry</span><span class="pa">+4,715</span><span class="ps m">merged</span></div>
+        </div>
+        <figure class="card">
+          <div class="pics"><img src="assets/img/arena.jpg" width="1280" height="720" loading="lazy" alt="Render of an indoor arena with teal and orange bases"></div>
+          <figcaption><span class="tag mono"><i></i>Devin's Blender render · PR #9</span><h3>The arena, rebuilt at 3 AM</h3><p>The Vantage arena, redesigned as a relay foundry. The pull request opened at 3:31 in the morning.</p></figcaption>
+        </figure>
+
+        <div class="log">
+          <div class="pr" data-pr="10" data-bot="wi" data-add="2142"><span class="pt">Sun 4:02 AM</span><span class="pn">#10</span><span class="ptt">Launch pads and a contested power weapon</span><span class="pa">+2,142</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="11" data-bot="wi" data-add="630"><span class="pt">Sun 5:04 AM</span><span class="pn">#11</span><span class="ptt">Combat feedback: FOV kick, headshot tick, shell eject</span><span class="pa">+630</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="12" data-bot="wi" data-add="749"><span class="pt">Sun 5:07 AM</span><span class="pn">#12</span><span class="ptt">Third-person rig on the UE5 mannequin</span><span class="pa">+749</span><span class="ps m">merged</span></div>
+          <div class="pr" data-pr="13" data-bot="wi" data-add="24108"><span class="pt">Sun 12:34 PM</span><span class="pn">#13</span><span class="ptt">Breakwater: a full-scale port map</span><span class="pa">+24,108</span><span class="ps m">merged</span></div>
+        </div>
+        <figure class="card">
+          <div class="pics three">
+            <img src="assets/img/breakwater3.jpg" width="1280" height="720" loading="lazy" alt="Render of an industrial port at night from above, with red gantry cranes and stacked containers">
+            <img src="assets/img/breakwater.jpg" width="1280" height="720" loading="lazy" alt="Render of a terminal building with wet ground and lit doorways">
+            <img src="assets/img/breakwater2.jpg" width="1280" height="720" loading="lazy" alt="Render looking through a shop window at lit shelves">
+          </div>
+          <figcaption><span class="tag mono"><i></i>Devin's Blender renders · PR #13</span><h3>Breakwater // Pier 9</h3><p>A capture-the-flag map of an industrial port, generated from code. The bot worked 66 minutes before opening the pull request.</p>
+            <div class="nums">
+              <div><b>172 × 94 m</b><span class="mono">footprint</span></div>
+              <div><b>957</b><span class="mono">colliders</span></div>
+              <div><b>168</b><span class="mono">lights</span></div>
+              <div><b>214,500</b><span class="mono">triangles</span></div>
+            </div>
+          </figcaption>
+        </figure>
+
+        <div class="log">
+          <div class="pr" data-pr="14" data-bot="wi" data-add="1255"><span class="pt">Sun 3:57 PM</span><span class="pn">#14</span><span class="ptt">Mastery camo shader</span><span class="pa">+1,255</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="15" data-bot="wi" data-add="296"><span class="pt">Sun 6:01 PM</span><span class="pn">#15</span><span class="ptt">Breakwater: fixes from its first Windows run</span><span class="pa">+296</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="16" data-bot="wi" data-add="889"><span class="pt">Sun 6:37 PM</span><span class="pn">#16</span><span class="ptt">Camo bench, an editor tool</span><span class="pa">+889</span><span class="ps">open</span></div>
+        </div>
+      </section>
+
+      <section id="act2">
+        <div class="mono kick">Part 2 · The loop</div>
+        <h2 class="disp">Runs it. Looks. <span class="volt">Fixes.</span></h2>
+        <div class="epi">
+          <p>“Devin is an autonomous software engineer: it runs what it builds, looks at the result, and fixes what it sees.”</p>
+          <div class="mono">Cognition, “Devin Gets a GPU”</div>
+        </div>
+        <p class="sub">Here is that sentence happening to the port map on Sunday, November 29, in the bot's own words to me.</p>
+        <div class="loop">
+          <div class="lp"><div class="lw disp">Builds</div><blockquote>“Not run in Unreal: this VM has no Unreal, so the assembly script is syntax-checked only.”</blockquote><div class="mono">12:34 PM · its note on PR #13</div></div>
+          <div class="lp"><div class="lw disp">Runs</div><blockquote>“Lvl_Breakwater is merged and assembled in UE 5.8 on your PC …”</blockquote><div class="mono">4:31 PM · through my desk PC</div></div>
+          <div class="lp"><div class="lw disp">Looks</div><blockquote>“First live Unreal frame of Lvl_Breakwater is attached, and it is not good yet: the terminal interior is blown out to near white, the rifle and arm render white too …”</blockquote><div class="mono">4:31 PM · judging its own screenshot</div></div>
+          <div class="lp"><div class="lw disp">Fixes</div><blockquote>“The white wash is gone, the rifle and arm are back to dark gunmetal, and the map check passes with both flags, 8 spawns, 4 launch pads and the power weapon in place.”</blockquote><div class="mono">About 8:30 PM · PR #15</div></div>
+        </div>
+        <p class="sub">By 9:07 PM: “In a test match three bots spawned, ran to both flag ends and fought each other.”</p>
+
+        <div class="lobby">
+          <div class="mono">The catch · one desk PC · one Unreal run at a time</div>
+          <div class="slots">
+            <span class="slot now">#14 running</span><span class="slot">#16</span><span class="slot">#17</span><span class="slot">#18</span><span class="slot">#15</span><span class="slot">#8</span>
+          </div>
+          <p>Devin's cloud machines had no Unreal, so every run goes through my PC. That was the line at 12:13 AM on Monday, as the Chief of Staff bot reported it. The bots can write in parallel. Only one thing can run. When the PC drops offline or I miss an approval prompt, the line stops.</p>
+        </div>
+
+        <div class="grid">
+          <figure><img src="assets/img/engine_arena.jpg" width="1600" height="900" loading="lazy" alt="First-person view of the rebuilt arena inside the game">
+            <figcaption><span class="tag eng mono"><i></i>In Unreal Engine 5.8 · not a render</span><h3>The arena, in engine</h3><p>The rebuilt arena loaded in the game on my PC.</p></figcaption></figure>
+          <figure><img src="assets/img/engine_rifle.jpg" width="1600" height="900" loading="lazy" alt="First-person view holding the VX-4 rifle inside the game">
+            <figcaption><span class="tag eng mono"><i></i>In Unreal Engine 5.8 · not a render</span><h3>The rifle, in hand</h3><p>The script-made VX-4 as the player's weapon.</p></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="act3">
+        <div class="mono kick">Part 3 · Sun Nov 29, 11:48 PM</div>
+        <h2 class="disp">Then it got <span class="volt">a crew.</span></h2>
+        <p class="sub">Sunday afternoon I added a Chief of Staff bot. Just before midnight it proposed four specialists and I approved them. Thirteen minutes later the first of them had a pull request up. <b>Seven landed in 25 minutes.</b></p>
+        <ul class="crew">
+          <li><b>Workflow Importer</b><span>The first bot. Now it runs Unreal on my PC for the others.</span></li>
+          <li class="off"><b>Chief of Staff</b><span>Hands out the work and batches the decisions for me.</span></li>
+          <li class="mp"><b>VoltFPS Maps</b><span>Breakwater, the arena, lighting, navigation.</span></li>
+          <li class="cb"><b>VoltFPS Combat</b><span>Movement, gun feel, weapons, bot combat.</span></li>
+          <li class="sc"><b>VoltFPS Shaders &amp; Camos</b><span>Shaders, materials and weapon camos.</span></li>
+          <li class="off"><b>Voltrace OS</b><span>Parked four minutes after it was made. Not on the game.</span></li>
+        </ul>
+        <div class="log">
+          <div class="pr" data-pr="17" data-bot="cb" data-add="119"><span class="pt">Mon 12:01 AM</span><span class="pn">#17</span><span class="ptt">Each gun gets its own hip spread</span><span class="pa">+119</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="18" data-bot="cb" data-add="229"><span class="pt">Mon 12:09 AM</span><span class="pn">#18</span><span class="ptt">Impact effects follow the server's shot</span><span class="pa">+229</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="19" data-bot="cb" data-add="251"><span class="pt">Mon 12:18 AM</span><span class="pn">#19</span><span class="ptt">Slide camera kick, bounded</span><span class="pa">+251</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="20" data-bot="mp" data-add="41"><span class="pt">Mon 12:21 AM</span><span class="pn">#20</span><span class="ptt">Map stills without the rifle</span><span class="pa">+41</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="21" data-bot="sc" data-add="191"><span class="pt">Mon 12:23 AM</span><span class="pn">#21</span><span class="ptt">Camo shows for every player</span><span class="pa">+191</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="22" data-bot="mp" data-add="185"><span class="pt">Mon 12:23 AM</span><span class="pn">#22</span><span class="ptt">Breakwater: night sky and wet, worn surfaces</span><span class="pa">+185</span><span class="ps">open</span></div>
+          <div class="pr" data-pr="23" data-bot="mp" data-add="95"><span class="pt">Mon 12:26 AM</span><span class="pn">#23</span><span class="ptt">Breakwater: signs and paint chips fixed</span><span class="pa">+95</span><span class="ps">open</span></div>
+        </div>
+        <p class="note sub">Twelve are merged. Eleven are still open, waiting on my review. That part is on me, not the quota.</p>
+      </section>
+
+      <section id="today">
+        <div class="mono kick">Where the game is</div>
+        <h2 class="disp">In the game today</h2>
+        <div class="today">
+          <div class="box">
+            <div class="mono">Built</div>
+            <ul>
+              <li>Capture the flag against bots. You can throw the flag or drop it.</li>
+              <li>Sprint, slide, prone and a rope grapple, with launch pads on the map.</li>
+              <li>Three weapons: the VX-4, the KITE and the BREAKER.</li>
+              <li>Controller, or mouse and keyboard.</li>
+              <li>Hits are decided by the server. A full run of the automated tests passed 539 of 539.</li>
+            </ul>
+          </div>
+          <div class="box ph">
+            <div class="mono">Still placeholder</div>
+            <ul>
+              <li>Characters are the stock Unreal mannequin.</li>
+              <li>The art pass on the maps is not finished.</li>
+              <li>There is no public build.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="rail" aria-hidden="true">
+      <div class="mono">Feed · pull requests, in the order they opened</div>
+      <p class="empty" id="feedEmpty">Scroll. They land here.</p>
+      <ol id="feed"></ol>
+    </aside>
+  </div>
+
+  <section class="wallsec" id="wall">
+    <div class="wrap">
+      <div class="mono">100% · this is the wall</div>
+      <h2 class="disp">Weekly usage quota <span class="rust">exceeded.</span></h2>
+      <p>Those are Devin's words, not mine. The bots on the game were running on Ultra, and the week ran out before the work did.</p>
+      <div class="shot"><img src="assets/img/quota.png" width="1440" height="372" loading="lazy" alt="Devin usage panel: Your included usage. Weekly quota, 100% used. Resets in 3 days."></div>
+      <p class="shotcap mono">Real screen · app.devin.ai, usage and limits · captured Dec 2, 2026</p>
+    </div>
+  </section>
+
+  <section class="wrap behind" id="behind">
+    <div class="mono kick">Behind the wall · plans, not promises</div>
+    <h2 class="disp">What the next quota <span class="volt">buys</span></h2>
+    <div class="locks">
+      <div class="lock">
+        <span class="lt mono"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 6V4.5a4 4 0 018 0V6h1v7H2V6zm2 0h4V4.5a2 2 0 00-4 0z" fill="currentColor"/></svg>Waiting on quota</span>
+        <h3>Breakwater, the next art pass</h3>
+        <p>The bot's own verdict when it first saw its map in Unreal: “It still looks plain to me, with flat concrete and little surface detail …” Two fixes are up as pull requests #22 and #23. The pass after that hasn't started.</p>
+      </div>
+      <div class="lock">
+        <span class="lt mono"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 6V4.5a4 4 0 018 0V6h1v7H2V6zm2 0h4V4.5a2 2 0 00-4 0z" fill="currentColor"/></svg>Not tried yet</span>
+        <h3>A graphics machine for each bot</h3>
+        <p>Cognition says Devin can now work on a machine with a real GPU. If Unreal runs there, the line at my desk goes away. I haven't tried it on this project.</p>
+      </div>
+      <div class="lock">
+        <span class="lt mono"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 6V4.5a4 4 0 018 0V6h1v7H2V6zm2 0h4V4.5a2 2 0 00-4 0z" fill="currentColor"/></svg>No date</span>
+        <h3>The first playtest build</h3>
+        <p>Nothing here is public to play yet. When there is a build, it gets announced on X first.</p>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="mono">Status · December 2026</div>
+      <h2 class="disp">Not playable <span class="volt">yet.</span></h2>
+      <p>There is no public build and no release date. I post progress on X. When there is something to play, it will be announced there.</p>
+      <a class="btn" href="https://x.com/VoltraceGG" rel="noopener">FOLLOW @VOLTRACEGG</a>
+    </div>
+
+    <div class="harbor">
+      <div class="otterrow">
+        <button class="otter jsonly" id="otter" type="button" aria-label="The otter under Pier 9">
+          <svg viewBox="0 0 230 96" aria-hidden="true">
+            <g class="bob">
+              <path d="M170 60c22-7 40-2 50 8-16 6-34 5-52-1z" fill="#6f5240"/>
+              <ellipse cx="112" cy="60" rx="64" ry="16" fill="#7b5b45"/>
+              <ellipse cx="116" cy="55" rx="44" ry="9.5" fill="#c4a07a"/>
+              <ellipse cx="166" cy="48" rx="8" ry="5" fill="#5f4534" transform="rotate(-18 166 48)"/>
+              <ellipse cx="178" cy="51" rx="8" ry="5" fill="#5f4534" transform="rotate(-8 178 51)"/>
+              <circle cx="63" cy="36" r="5" fill="#6f5240"/>
+              <circle cx="50" cy="51" r="18" fill="#7b5b45"/>
+              <ellipse cx="40" cy="55" rx="10" ry="8" fill="#dcc3a2"/>
+              <ellipse cx="33" cy="51" rx="3.4" ry="2.5" fill="#1a1410"/>
+              <path d="M46 44q4-4 8 0" stroke="#1a1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M36 57q4 3 8 0" stroke="#7b5b45" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M30 56l-12-2M30 59l-12 3" stroke="#dcc3a2" stroke-width="1" stroke-linecap="round"/>
+              <rect x="104" y="12" width="3" height="38" rx="1.5" fill="#e8ecf3"/>
+              <path d="M107 13l26 7-26 8z" fill="#ffd23f"/>
+              <ellipse cx="98" cy="49" rx="7" ry="4.6" fill="#6f5240"/>
+              <ellipse cx="113" cy="49" rx="7" ry="4.6" fill="#6f5240"/>
+            </g>
+            <path d="M0 72q14.4-7 28.8 0t28.8 0 28.8 0 28.8 0 28.8 0 28.8 0 28.8 0 28.8 0V96H0z" fill="#0b0d12"/>
+            <path d="M0 72q14.4-7 28.8 0t28.8 0 28.8 0 28.8 0 28.8 0 28.8 0 28.8 0 28.8 0" stroke="#1fd6c4" stroke-opacity=".55" stroke-width="2" fill="none"/>
+            <path d="M0 84q14.4-6 28.8 0t28.8 0 28.8 0 28.8 0 28.8 0 28.8 0 28.8 0 28.8 0" stroke="#1fd6c4" stroke-opacity=".22" stroke-width="2" fill="none"/>
+          </svg>
+        </button>
+        <div class="ottersay" id="ottersay">
+          <p>Under Pier 9 there's an otter with a flag. It has heard there's a cheat code for this sort of thing.</p>
+          <div class="keys" aria-label="Up, up, down, down, left, right, left, right, B, A">↑ ↑ ↓ ↓ ← → ← → B A</div>
+          <p class="tap mono">No keyboard? Tap the otter again.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Voltrace. VoltFPS is a working title for a game in development.</p>
+  <p>The bots on this page are Devin Bots. Devin is a product of Cognition. Unreal Engine is a trademark of Epic Games. This page is not affiliated with or endorsed by either company.</p>
+  <p>The otter is ours, drawn for this page. Type: Tektur, Space Grotesk and JetBrains Mono, under the SIL Open Font License.</p>
+</footer>
+
+<div class="toast" id="toast" aria-hidden="true"></div>
+<div class="cheat" id="cheat" role="status" aria-live="polite">
+  <div class="mono volt">Cheat code accepted</div>
+  <div class="disp">It's over <span class="volt">9,000.</span></div>
+  <p>Percent used, that is. Wrong page for that code. The otter says the real one lives at <a href="https://devin.ai/gaming-credits" rel="noopener">devin.ai/gaming-credits</a>.</p>
+</div>
+
+<script>
+(function () {
+  var d = document, root = d.documentElement;
+  function $(id) { return d.getElementById(id); }
+  var rows = [].slice.call(d.querySelectorAll(".pr"));
+  var BOT = { wi: "Workflow Importer", cb: "VoltFPS Combat", mp: "VoltFPS Maps", sc: "Shaders & Camos" };
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var feed = $("feed"), toast = $("toast"), fill = $("qFill"), pct = $("qPct"), label = $("qLabel");
+  var seen = 0, landed = 0, lines = 0, maxP = 0, walled = false, wantWall = false, queue = [], draining = false, cheating = false, toastT = 0;
+  var sound = false, aud = {};
+
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function play(k) { if (sound && aud[k]) { try { aud[k].currentTime = 0; aud[k].play(); } catch (e) {} } }
+
+  /* one feed line, built from text nodes only: no markup is ever parsed from a string */
+  function line(who, right, title) {
+    var f = d.createDocumentFragment(), w = d.createElement("div"), a = d.createElement("span"), b = d.createElement("span"), t = d.createElement("div");
+    w.className = "w"; t.className = "t";
+    a.textContent = who; b.textContent = right; t.textContent = title;
+    w.appendChild(a); w.appendChild(b); f.appendChild(w); f.appendChild(t);
+    return f;
+  }
+  function show(cls, who, right, title) {
+    var li = d.createElement("li");
+    li.className = cls; li.appendChild(line(who, right, title));
+    feed.insertBefore(li, feed.firstChild);
+    while (feed.children.length > 9) feed.removeChild(feed.lastChild);
+    var e = $("feedEmpty"); if (e) e.style.display = "none";
+    toast.className = "toast on " + cls;
+    toast.textContent = ""; toast.appendChild(line(who, right, title));
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toast.className = "toast " + cls; }, cls === "sys" ? 5200 : 2100);
+  }
+
+  function land(row) {
+    var n = +row.getAttribute("data-pr"), bot = row.getAttribute("data-bot"), add = +row.getAttribute("data-add");
+    row.classList.add("on");
+    landed += 1; lines += add;
+    $("cPr").textContent = landed; $("cLn").textContent = fmt(lines);
+    show("b-" + bot, BOT[bot], "#" + n + "  +" + fmt(add), row.querySelector(".ptt").textContent);
+    if (n === 1) play("first");
+    if (n === 13) play("over");
+  }
+
+  function wall() {
+    if (walled) return;
+    walled = true;
+    root.classList.add("walled");
+    label.textContent = "Quota exceeded";
+    show("sys", "Devin", "100%", "Weekly usage quota exceeded");
+    if (!reduce) { var f = $("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+    play("ot");
+  }
+
+  function drain() {
+    if (!queue.length) { draining = false; if (wantWall) wall(); return; }
+    draining = true;
+    land(queue.shift());
+    if (reduce) drain(); else setTimeout(drain, queue.length > 6 ? 45 : 110);
+  }
+
+  function setBar() {
+    if (cheating) return;
+    var p = Math.round(maxP * 100);
+    fill.style.width = p + "%";
+    pct.textContent = p;
+  }
+
+  function onScroll() {
+    var vh = window.innerHeight, y = window.pageYOffset;
+    while (seen < rows.length && rows[seen].getBoundingClientRect().top < vh * 0.74) queue.push(rows[seen++]);
+    if (queue.length && !draining) drain();
+    var a = $("act1").getBoundingClientRect().top + y - vh * 0.75;
+    var b = $("wall").getBoundingClientRect().top + y - vh * 0.62;
+    var p = Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a)));
+    if (p > maxP) { maxP = p; setBar(); }
+    if (maxP >= 1 && !wantWall) { wantWall = true; if (!draining) wall(); }
+  }
+
+  /* sound: off until the visitor turns it on */
+  var snd = $("snd");
+  snd.addEventListener("click", function () {
+    sound = !sound;
+    snd.setAttribute("aria-pressed", sound ? "true" : "false");
+    $("sndT").textContent = sound ? "Sound on" : "Sound off";
+    if (sound && !aud.first) {
+      [["first", "first_strike"], ["over", "overkill"], ["ot", "overtime"]].forEach(function (p) {
+        var a = new Audio("assets/audio/" + p[1] + ".m4a"); a.preload = "auto"; a.volume = 0.9; aud[p[0]] = a;
+        a.muted = true;
+        var pr = a.play();
+        if (pr && pr.then) pr.then(function () { a.pause(); a.currentTime = 0; a.muted = false; }).catch(function () { a.muted = false; });
+        else { a.pause(); a.muted = false; }
+      });
+    }
+  });
+
+  /* the otter and the code */
+  var K = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"], ki = 0, cheatT = 0;
+  function cheat() {
+    var box = $("cheat");
+    cheating = true;
+    root.classList.add("cheating");
+    pct.textContent = "9,001";
+    box.classList.add("on");
+    clearTimeout(cheatT);
+    cheatT = setTimeout(function () {
+      box.classList.remove("on");
+      root.classList.remove("cheating");
+      cheating = false; setBar();
+    }, 9000);
+  }
+  d.addEventListener("keydown", function (e) {
+    var k = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    ki = k === K[ki] ? ki + 1 : (k === K[0] ? 1 : 0);
+    if (ki === K.length) { ki = 0; cheat(); }
+  });
+  $("otter").addEventListener("click", function () {
+    var s = $("ottersay");
+    if (s.classList.contains("hint")) cheat(); else s.classList.add("hint");
+  });
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  window.addEventListener("load", onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
